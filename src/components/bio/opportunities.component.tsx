@@ -17,12 +17,22 @@ import {
 } from "@/components/ui/field"
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 
 export const OpportunitiesComponent = () => {
   const [language, setLanguage] = useState('en');
   const [skill, setSkill] = useState('React');
   const [status, setStatus] = useState('open');
   const [proficiency, setProficiency] = useState('expert');
+  const [fluency, setFluency] = useState('conversational');
 
   // Helper to build the body dynamically
 function buildSearchBody(language: string, skill: string, status: "open" | "closed"): TorreAdvancedSearch {
@@ -31,7 +41,7 @@ function buildSearchBody(language: string, skill: string, status: "open" | "clos
       {
         language: {
           term: language,
-          fluency: language,
+          fluency: fluency,
         },
       },
       {
@@ -109,6 +119,26 @@ function buildSearchBody(language: string, skill: string, status: "open" | "clos
                   onChange={e => setProficiency(e.target.value)}
                   required
                 />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="fluency">
+                  Fluency
+                </FieldLabel>
+                <Select onValueChange={setFluency}>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select fluency" />  
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectLabel>Fluency Levels</SelectLabel>
+
+                      <SelectItem value="basic">Basic</SelectItem>
+                      <SelectItem value="conversational">Conversational</SelectItem>
+                      <SelectItem value="fully-fluent">Fully Fluent</SelectItem>  
+                      <SelectItem value="native">Native</SelectItem>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
               </Field>
               </FieldGroup>
             </FieldSet>

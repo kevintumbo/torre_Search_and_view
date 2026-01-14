@@ -1,11 +1,3 @@
-export type SearchRequestBody = {
-  aggregate?: boolean;
-  offset?: number;
-  size?: number;
-  currency?: string;
-  lang?: string;
-}
-
 export type TorreQueryParams = {
   currency?: "USD" | "EUR";
   periodicity?: "hourly" | "daily";
