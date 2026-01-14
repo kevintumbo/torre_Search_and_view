@@ -1,7 +1,7 @@
 import type { TorreAdvancedSearch, TorreQueryParams } from "@/types/searchRequest";
 
 export const getBioData = () => {
-  return fetch("https://torre.ai/api/genome/bios/kevinmbuguatumbo/");
+  return fetch("https://torre.ai/api/genome/bios/kevinmbuguatumbo");
 }
 
 export function buildTorreUrl(params?: TorreQueryParams) {
